@@ -1,0 +1,50 @@
+json
+{
+  "type": "object",
+  "properties": {
+    "trash_count": { "type": "number" },
+    "rrd": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "link": { "type": "string" }
+        },
+        "required": ["title", "summary"],
+        "additionalProperties": false
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "link": { "type": "string" },
+          "due": { "type": "string" },
+          "quadrant": { "type": "string", "enum": ["A","B","C","D"] },
+          "priority_hint": { "type": "string", "enum": ["high","med","low"] }
+        },
+        "required": ["title","quadrant"],
+        "additionalProperties": false
+      }
+    },
+    "tickler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "link": { "type": "string" },
+          "follow_up": { "type": "string" }
+        },
+        "required": ["title"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["trash_count","rrd","actions","tickler"],
+  "additionalProperties": false
+}
